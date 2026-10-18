@@ -1,0 +1,398 @@
+/* Kaiyu Gu — personal homepage
+   Depth sheet: a pale far plane, white near plates, and a magenta-to-teal
+   ramp borrowed from flow visualisation, where colour always means time. */
+
+:root {
+  --far:      #F2F4F6;
+  --near:     #FFFFFF;
+  --ink:      #182438;
+  --ink-soft: #55637A;
+  --rule:     #D8DEE6;
+  --t0:       #D01C6B;
+  --t1:       #0B7A8C;
+
+  --page:   1080px;
+  --rail:   168px;
+  --gutter: 28px;
+  --plate:  252px;
+  --pad:    34px;
+
+  --sans:  "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0 24px 72px;
+  background: var(--far);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .meta, .contacts, .roles, .tag, .kv dt, .awards dt {
+  font-family: var(--sans);
+}
+
+p { margin: 0 0 .85em; }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: var(--t1);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color .15s ease;
+}
+a:hover { color: var(--t0); }
+
+:focus-visible {
+  outline: 2px solid var(--t0);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.shell { max-width: var(--page); margin: 0 auto; }
+
+/* ---------------------------------------------------------------- hero */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  padding: 58px 0 48px;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(44px, 6.6vw, 70px);
+  font-weight: 700;
+  letter-spacing: -.028em;
+  line-height: .98;
+}
+
+.name-zh {
+  margin: 10px 0 0;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  color: var(--ink-soft);
+}
+
+.roles {
+  margin: 22px 0 0;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+.roles strong { font-weight: 600; color: var(--ink); }
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 24px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* the trajectory field: one point set at t = 0, carried forward in time */
+.field { display: block; width: 100%; height: auto; }
+
+.field .trace {
+  fill: none;
+  stroke: url(#trace-time);
+  stroke-width: 1.35;
+  opacity: .72;
+  stroke-linecap: round;
+}
+
+.field .foot { fill: none; stroke: var(--rule); stroke-width: 1.2; }
+.field .mark--t0 { fill: var(--t0); }
+.field .mark--t1 { fill: var(--t1); }
+
+/* ------------------------------------------------------- the sheet grid */
+
+.band { display: block; }
+.band + .band { border-top: 1px solid var(--rule); }
+
+.entry {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  padding: var(--pad) 0;
+}
+.entry + .entry { border-top: 1px solid var(--rule); }
+
+.meta {
+  text-align: right;
+  padding-right: var(--gutter);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.band-title {
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.012em;
+  color: var(--ink);
+}
+
+.dates {
+  margin: 0;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.where { margin: 3px 0 0; }
+
+.body {
+  display: grid;
+  gap: 22px;
+  border-left: 1px solid var(--rule);
+  padding-left: var(--gutter);
+}
+
+.has-plate .body { grid-template-columns: var(--plate) minmax(0, 1fr); }
+
+.plate {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--near);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+/* One plate is a real slide, wider than the drawn plates and too dense to
+   read small, so it keeps its own ratio and links to itself at full size. */
+.plate--wide { aspect-ratio: 1920 / 903; }
+
+.plate-link { display: block; text-decoration: none; }
+.plate-link:hover .plate { border-color: var(--ink-soft); }
+
+.credit {
+  margin: 14px 0 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.entry-title {
+  margin: -4px 0 10px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -.012em;
+}
+
+.status {
+  display: block;
+  margin: 0 0 12px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--t1);
+}
+
+.points { margin: 0; padding: 0; list-style: none; }
+.points li { position: relative; padding-left: 20px; margin-bottom: .5em; }
+.points li:last-child { margin-bottom: 0; }
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .72em;
+  width: 9px;
+  height: 1px;
+  background: var(--ink-soft);
+  opacity: .55;
+}
+
+/* --------------------------------------------------------------- about */
+
+.lead {
+  font-size: 20.5px;
+  line-height: 1.58;
+  max-width: 64ch;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.tag {
+  padding-left: 14px;
+  border-left: 1px solid var(--rule);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.portrait {
+  display: block;
+  width: 108px;
+  height: 108px;
+  margin-left: auto;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid var(--rule);
+}
+
+/* Until a photograph exists, the rail carries a monogram tile instead. */
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  margin-left: auto;
+  border-radius: 2px;
+  background: linear-gradient(145deg, var(--t0), var(--t1));
+  color: var(--near);
+  font-family: var(--sans);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+/* ------------------------------------------------- awards, skills, list */
+
+.kv, .awards {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 22px;
+  row-gap: 11px;
+  align-items: baseline;
+}
+
+.kv dt, .awards dt {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.kv dd, .awards dd { margin: 0; }
+
+.courses {
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+/* -------------------------------------------------------------- footer */
+
+.footer {
+  padding: 28px 0 0;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------ narrower */
+
+@media (max-width: 880px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 44px 0 36px;
+  }
+  .hero-copy { order: -1; }
+  .roles { max-width: none; }
+}
+
+@media (max-width: 760px) {
+  :root { --pad: 28px; }
+
+  .entry { grid-template-columns: 1fr; }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    text-align: left;
+    padding-right: 0;
+    margin-bottom: 16px;
+  }
+  .band-title { width: 100%; margin-bottom: 4px; }
+  .where { margin: 0; }
+
+  /* the monogram shrinks and sits beside the section name, not under it */
+  .meta--about { align-items: center; gap: 0 14px; margin-bottom: 20px; }
+  .meta--about .band-title { width: auto; margin-bottom: 0; }
+  .monogram, .portrait {
+    width: 54px;
+    height: 54px;
+    margin-left: 0;
+    font-size: 18px;
+  }
+
+  .body { border-left: 0; padding-left: 0; }
+  .has-plate .body { grid-template-columns: minmax(0, 1fr); }
+  .plate { max-width: 340px; }
+
+  .kv, .awards { grid-template-columns: 1fr; row-gap: 4px; }
+  .kv dd, .awards dd { margin-bottom: 10px; }
+}
+
+@media (max-width: 420px) {
+  body { padding-inline: 18px; }
+  .name { letter-spacing: -.02em; }
+}
+
+/* ----------------------------------------------------------- restraint */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .field .trace { stroke-dashoffset: 0 !important; transition: none !important; }
+  .field .mark { opacity: 1 !important; transition: none !important; }
+}
+
+/* On paper the page is a CV: the drawings are placeholders, so they go,
+   and what is left is the text, in the order it already has. */
+@media print {
+  @page { margin: 13mm; }
+  body { padding: 0; background: #fff; font-size: 10pt; line-height: 1.4; }
+  .hero { padding: 0 0 10pt; grid-template-columns: 1fr; gap: 0; }
+  .hero-media, .footer, .plate, .plate-link, .monogram, .portrait { display: none; }
+  .name { font-size: 24pt; }
+  .name-zh { margin-top: 6pt; font-size: 11pt; }
+  .roles { margin-top: 10pt; font-size: 10pt; }
+  .contacts { margin-top: 10pt; padding-top: 8pt; }
+  .entry { padding: 9pt 0; break-inside: avoid; }
+  .meta { margin-bottom: 6pt; }
+  .band-title { font-size: 13pt; margin-bottom: 2pt; }
+  .entry-title { font-size: 12pt; margin-bottom: 4pt; }
+  .lead { font-size: 10.5pt; }
+  .tags { padding-top: 8pt; gap: 4pt 10pt; }
+  .courses { margin-top: 8pt; padding-top: 8pt; font-size: 9.5pt; }
+  a { color: var(--ink); text-decoration: none; }
+}
