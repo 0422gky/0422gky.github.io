@@ -132,7 +132,7 @@
         <div class="body">
           <a class="plate-link" href="assets/figures/r6-architecture.jpg" target="_blank"
              rel="noopener" title="Open the full architecture figure">
-            <img class="plate plate--wide" src="assets/figures/r6-architecture.jpg"
+            <img class="plate plate--figure" src="assets/figures/r6-architecture.jpg"
                  width="1920" height="903"
                  alt="Architecture figure: the first frame's object points, full RGB, depth-derived scene cloud and the language instruction are encoded into condition tokens, carried through 36 Cosmos3 mixture-of-transformers layers beside the trajectory tokens, and decoded into a 17-frame point trajectory. Labels are in Chinese.">
           </a>
@@ -156,8 +156,12 @@
           <p class="where">Research assistant</p>
         </div>
         <div class="body">
-          <img class="plate" src="assets/figures/fontdiff.svg" width="328" height="246"
-               alt="Diagram: two radicals composing into a single glyph above an IDS tree, and a row of discrete token grids denoising from scattered to ordered, ending in a finished glyph.">
+          <a class="plate-link" href="assets/figures/Font_framework.png" target="_blank"
+             rel="noopener" title="Open the full framework figure">
+            <img class="plate plate--figure" src="assets/figures/Font_framework.png"
+               width="1316" height="886"
+               alt="Framework diagram: a discrete denoising process carries a token grid from Z_T to Z_0, which a frozen decoder renders as a glyph. Inside, a content guide module encodes the noised tokens alongside a content glyph, a component stylization module cross-attends style images against frozen IDS component features, and a component fusion module feeds N DiT blocks that predict the next denoising step.">
+          </a>
           <div>
             <h3 class="entry-title">Compositional Structure-Conditioned Discrete Diffusion for Few-Shot Font Generation</h3>
             <p class="status">Under submission, AAAI 2027</p>
