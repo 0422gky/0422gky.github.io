@@ -123,25 +123,33 @@
     <!-- --------------------------------------------------------- research -->
     <section class="band" aria-labelledby="research-h">
 
-      <article class="entry has-plate">
+      <article class="entry has-plate plate-wide">
         <div class="meta">
           <h2 class="band-title" id="research-h">Research & Projects</h2>
           <p class="dates">July 2026 — present</p>
           <p class="where">LinS Lab, National University of Singapore</p>
         </div>
         <div class="body">
-          <a class="plate-link" href="assets/figures/r6-architecture.jpg" target="_blank"
-             rel="noopener" title="Open the full architecture figure">
-            <img class="plate plate--figure" src="assets/figures/r6-architecture.jpg"
-                 width="1920" height="903"
-                 alt="Architecture figure: the first frame's object points, full RGB, depth-derived scene cloud and the language instruction are encoded into condition tokens, carried through 36 Cosmos3 mixture-of-transformers layers beside the trajectory tokens, and decoded into a 17-frame point trajectory. Labels are in Chinese.">
+          <a class="plate-link" href="assets/figures/flowsmith-teaser.jpg" target="_blank"
+             rel="noopener" title="Open the full teaser figure">
+            <img class="plate plate--figure" src="assets/figures/flowsmith-teaser.jpg"
+                 width="2400" height="946"
+                 alt="Teaser figure: from one real RGB-D frame and the instruction &quot;place the white cube into the gray bowl&quot;, a Cosmos3 MoT flow-matching generator predicts the completed cube's point trajectories; a VLM agent harness reviews, checks, computes and chooses a rigid, articulated, cloth or bulk-deformable backend to keep, refine or redraw the flow; the result is executed on a real robot. A bottom row shows flows for rigid, articulated, cloth and deformable tasks.">
           </a>
           <div>
-            <h3 class="entry-title">Language-Conditioned 4D Object Trajectory Generation with World Models</h3>
+            <h3 class="entry-title">Language-Conditioned 4D Object Trajectory Generation World Model</h3>
+            <p class="status">FlowSmith: Generating and Repairing Physically Checked 4D Object Flow from One RGB-D Frame. Submitted to RSS 2027 (co-first author)</p>
             <ul class="points">
-              <li>Built a flow-matching model on an NVIDIA Cosmos3 MoT backbone that predicts a
-                target object's 4D point trajectories from one RGB-D frame and a language
-                instruction.</li>
+              <li>Developed a Cosmos3-based flow-matching model trained on 2,000 hours of object
+                flow data to generate full-object 4D point trajectories, generalizing to unseen
+                object–task combinations in previously unseen environments.</li>
+              <li>Used SAM 3D and a Cosmos3-based MoT to perform object completion and flow
+                generation jointly.</li>
+              <li>Designed a VLM agent harness that refines or redraws generated flows that are
+                inconsistent with the task description or physically implausible, producing a
+                flow within 10 seconds.</li>
+              <li>Mitigated data-induced visual shortcuts by redesigning paired RoboTwin data
+                collection and relational evaluation.</li>
             </ul>
             <!-- When this work is public, add links here:
                  <p class="links"><a href="">Project page</a> <a href="">Paper</a> <a href="">Code</a></p> -->
@@ -188,49 +196,31 @@
 
       <article class="entry has-plate">
         <div class="meta">
-          <p class="dates">December 2025</p>
+          <p class="dates">November — December 2025</p>
+          <p class="where">Fudan University</p>
+          <p class="where">Advisor: Prof. Zhineng Chen</p>
         </div>
         <div class="body">
-          <img class="plate" src="assets/figures/rlhf.svg" width="328" height="246"
-               alt="Diagram: one summary preferred over another, beside a calibrated reward curve and a reward-hacked curve breaking through its ceiling.">
+          <img class="plate" src="assets/figures/alignment-vqa.svg" width="328" height="246"
+               alt="Two diagrams. Top: one summary preferred over another, beside a calibrated reward curve and a reward-hacked curve breaking through its ceiling. Bottom: an image and a question forming one joint query that fans out to text, image and web evidence and converges on a single answer.">
           <div>
-            <h3 class="entry-title">RLHF Reward Design and Preference Alignment Optimization</h3>
+            <h3 class="entry-title">Language Model Alignment and Retrieval-Augmented Multimodal QA</h3>
             <ul class="points">
-              <li>Built a unified TRL-based framework with Qwen-1.8B to compare RLHF, RLVR and DPO
-                on the Hugging Face TL;DR dataset.</li>
-              <li>Implemented the full RLHF pipeline: data preprocessing, SFT initialization,
-                reward modeling, PPO fine-tuning and evaluation.</li>
-              <li>Redesigned the reward and alignment strategy with reward normalization, length
-                constraints and calibration, mitigating reward hacking and bias while improving
-                preference alignment by 11% over the baseline.</li>
+              <li>Built a unified TRL-based framework with Qwen-1.8B to evaluate RLHF, RLVR and DPO
+                on the Hugging Face TL;DR dataset, implementing an end-to-end RLHF pipeline:
+                data preprocessing, SFT, reward modeling, PPO fine-tuning and evaluation.</li>
+              <li>Optimized reward design through normalization, length constraints and
+                calibration to mitigate reward hacking and bias, improving preference alignment
+                by 11% over the baseline Qwen-1.8B model.</li>
+              <li>Developed a retrieval-augmented multimodal VQA system integrating text, image
+                and web evidence, with joint image–text queries combining BLIP captions and
+                question-aware keyword extraction.</li>
+              <li>Evaluated retrieval against manually labeled gold documents and implemented
+                efficient VQA inference under resource constraints, scoring 66.3 on OKVQA.</li>
             </ul>
           </div>
         </div>
       </article>
-
-      <article class="entry has-plate">
-        <div class="meta">
-          <p class="dates">November 2025</p>
-        </div>
-        <div class="body">
-          <img class="plate" src="assets/figures/ragvqa.svg" width="328" height="246"
-               alt="Diagram: an image and a question forming one joint query that fans out to text, image and web evidence and converges on a single answer.">
-          <div>
-            <h3 class="entry-title">RAG-based Multimodal Visual Question Answering</h3>
-            <ul class="points">
-              <li>Designed a retrieval-augmented multimodal VQA system that fuses visual reasoning
-                with text, image and web evidence for interpretable answers.</li>
-              <li>Built joint image–text queries from BLIP captions and question-aware keyword
-                extraction, lifting Recall@5 from 0.873 to 0.964 and Recall@1 from 0.636 to 0.800
-                on a 55-question internal benchmark with manually labeled gold documents.</li>
-              <li>Shipped a reproducible CLI pipeline for multimodal VQA inference under limited
-                resources, scoring 66.3 on OKVQA.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      
 
     </section>
 
@@ -263,7 +253,7 @@
   </main>
 
   <footer class="footer">
-    <p>Updated October 2026.</p>
+    <p>Updated December 2026.</p>
   </footer>
 
 </div>

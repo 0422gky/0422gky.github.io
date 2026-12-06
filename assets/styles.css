@@ -184,6 +184,11 @@ a:hover { color: var(--t0); }
    it came with, taken from its own width and height attributes. */
 .plate--figure { aspect-ratio: auto; }
 
+/* A wide figure (e.g. a paper teaser) gets the whole body width and sits
+   above the text instead of beside it, at every breakpoint. */
+.has-plate.plate-wide .body { grid-template-columns: minmax(0, 1fr); }
+.plate-wide .plate { max-width: none; }
+
 .plate-link { display: block; text-decoration: none; }
 .plate-link:hover .plate { border-color: var(--ink-soft); }
 
